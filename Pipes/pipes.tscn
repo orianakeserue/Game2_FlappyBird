@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bkb1swd202jot"]
 
 [ext_resource type="Texture2D" uid="uid://ddnwuuheq2l2v" path="res://icon.svg" id="1_1ynq3"]
+[ext_resource type="Script" uid="uid://bgihbsagqq4gy" path="res://Pipes/pipes.gd" id="1_v0eoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0eoh"]
 size = Vector2(123, 126)
 
 [node name="Pipes" type="Node2D" unique_id=1847122762]
+script = ExtResource("1_v0eoh")
 
 [node name="DownPipe" type="StaticBody2D" parent="." unique_id=1125054083]
 collision_layer = 4
