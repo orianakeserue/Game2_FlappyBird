@@ -140,9 +140,6 @@ texture = ExtResource("1_62w18")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_awrha")
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3f78f"]
-size = Vector2(20, 263)
-
 [node name="World" type="Node2D" unique_id=1682299510]
 script = ExtResource("1_3f78f")
 
@@ -159,12 +156,5 @@ collision_mask = 13
 [node name="Pipes" parent="." unique_id=1847122762 instance=ExtResource("2_j8job")]
 position = Vector2(592, 482)
 
-[node name="Area2D2" type="Area2D" parent="Pipes" unique_id=1918781381]
-position = Vector2(0, -200)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipes/Area2D2" unique_id=2066396611]
-position = Vector2(0, 12.5)
-shape = SubResource("RectangleShape2D_3f78f")
-debug_color = Color(0.1904476, 0.6422905, 0, 0.41960785)
-
-[connection signal="body_entered" from="Pipes/Area2D2" to="." method="_on_area_2d_2_body_entered"]
+[connection signal="player_collision_pipe" from="Pipes" to="." method="_on_pipes_player_collision_pipe"]
+[connection signal="player_exited_pipe" from="Pipes" to="." method="_on_pipes_player_exited_pipe"]

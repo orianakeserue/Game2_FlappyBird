@@ -4,7 +4,16 @@
 [ext_resource type="Script" uid="uid://bgihbsagqq4gy" path="res://Pipes/pipes.gd" id="1_v0eoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0eoh"]
-size = Vector2(123, 126)
+size = Vector2(123, 124.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtgvn"]
+size = Vector2(126, 251)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qlg"]
+size = Vector2(130, 247)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uftkg"]
+size = Vector2(20, 194)
 
 [node name="Pipes" type="Node2D" unique_id=1847122762]
 script = ExtResource("1_v0eoh")
@@ -20,11 +29,20 @@ metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DownPipe" unique_id=1073694048]
-position = Vector2(-0.5, 0)
+position = Vector2(-0.5, 1.5)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_v0eoh")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
+
+[node name="DownPipeDamageArea" type="Area2D" parent="DownPipe" unique_id=884012473]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DownPipe/DownPipeDamageArea" unique_id=2020857670]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_gtgvn")
+debug_color = Color(0.98807293, 0.108297385, 3.85046e-07, 0.41960785)
 
 [node name="UpPipe" type="StaticBody2D" parent="." unique_id=86573813]
 position = Vector2(0, -362)
@@ -43,3 +61,26 @@ scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_v0eoh")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
+
+[node name="UpPipeDamageArea" type="Area2D" parent="UpPipe" unique_id=1233463163]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UpPipe/UpPipeDamageArea" unique_id=1250074866]
+position = Vector2(1, -2.5)
+shape = SubResource("RectangleShape2D_13qlg")
+debug_color = Color(0.9882353, 0.10980392, 0, 0.41960785)
+
+[node name="ScoreArea" type="Area2D" parent="." unique_id=820646793]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=124616771]
+position = Vector2(27, -181)
+shape = SubResource("RectangleShape2D_uftkg")
+debug_color = Color(1.853034e-06, 0.65116173, 0.06126035, 0.41960785)
+
+[connection signal="pipe_exited_screen" from="." to="." method="_on_pipe_exited_screen"]
+[connection signal="body_entered" from="DownPipe/DownPipeDamageArea" to="." method="_on_down_pipe_damage_area_body_entered"]
+[connection signal="body_entered" from="UpPipe/UpPipeDamageArea" to="." method="_on_up_pipe_damage_area_body_entered"]
+[connection signal="body_entered" from="ScoreArea" to="." method="_on_score_area_body_entered"]
