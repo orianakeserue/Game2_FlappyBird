@@ -20,7 +20,7 @@ func _on_score_area_body_entered(body: Node2D) -> void:
 
 func _on_pipe_exited_screen() -> void:
 	self.global_position.x = 1200
-	self.global_position.y = randf_range(290.0, 600.0)
+	self.global_position.y = randf_range(290.0, 400.0)
 
 
 func _on_down_pipe_damage_area_body_entered(body: Node2D) -> void:

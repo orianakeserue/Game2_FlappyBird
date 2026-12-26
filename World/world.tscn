@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ddnwuuheq2l2v" path="res://icon.svg" id="1_62w18"]
 [ext_resource type="PackedScene" uid="uid://bkb1swd202jot" path="res://Pipes/pipes.tscn" id="2_j8job"]
 [ext_resource type="PackedScene" uid="uid://dyeaxibws70mm" path="res://Bird/player.tscn" id="3_3f78f"]
+[ext_resource type="PackedScene" uid="uid://bi0qmpekcu0qn" path="res://UI/UI.tscn" id="5_k8do8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_awrha"]
 texture = ExtResource("1_62w18")
@@ -150,11 +151,55 @@ tile_set = SubResource("TileSet_0wqet")
 [node name="Player" parent="." unique_id=1149648451 instance=ExtResource("3_3f78f")]
 unique_name_in_owner = true
 position = Vector2(247, 308)
-collision_layer = 2
 collision_mask = 13
 
 [node name="Pipes" parent="." unique_id=1847122762 instance=ExtResource("2_j8job")]
 position = Vector2(592, 482)
 
-[connection signal="player_collision_pipe" from="Pipes" to="." method="_on_pipes_player_collision_pipe"]
+[node name="Pipes2" parent="." unique_id=2138500509 instance=ExtResource("2_j8job")]
+position = Vector2(718, 482)
+
+[node name="Pipes3" parent="." unique_id=305936121 instance=ExtResource("2_j8job")]
+position = Vector2(843, 515)
+
+[node name="Pipes4" parent="." unique_id=1585150445 instance=ExtResource("2_j8job")]
+position = Vector2(966, 488)
+
+[node name="Pipes5" parent="." unique_id=81704552 instance=ExtResource("2_j8job")]
+position = Vector2(1090, 509)
+
+[node name="Pipes6" parent="." unique_id=1315337283 instance=ExtResource("2_j8job")]
+position = Vector2(1218, 555)
+
+[node name="Pipes7" parent="." unique_id=604779411 instance=ExtResource("2_j8job")]
+position = Vector2(1351, 581)
+
+[node name="Pipes8" parent="." unique_id=1257135913 instance=ExtResource("2_j8job")]
+position = Vector2(1471, 564)
+
+[node name="Pipes9" parent="." unique_id=812229841 instance=ExtResource("2_j8job")]
+position = Vector2(1601, 576)
+
+[node name="CanvasLayer" parent="." unique_id=1452007065 instance=ExtResource("5_k8do8")]
+
+[connection signal="health_1" from="." to="CanvasLayer" method="_on_world_health_1"]
+[connection signal="health_2" from="." to="CanvasLayer" method="_on_world_health_2"]
+[connection signal="player_touched_floor" from="Player" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_collision_pipe" from="Pipes" to="." method="_on_collision_pipe_or_floor"]
 [connection signal="player_exited_pipe" from="Pipes" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes2" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes2" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes3" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes3" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes4" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes4" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes5" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes5" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes6" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes6" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes7" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes7" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes8" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes8" to="." method="_on_pipes_player_exited_pipe"]
+[connection signal="player_collision_pipe" from="Pipes9" to="." method="_on_collision_pipe_or_floor"]
+[connection signal="player_exited_pipe" from="Pipes9" to="." method="_on_pipes_player_exited_pipe"]

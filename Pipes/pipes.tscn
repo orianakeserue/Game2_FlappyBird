@@ -19,7 +19,8 @@ size = Vector2(20, 194)
 script = ExtResource("1_v0eoh")
 
 [node name="DownPipe" type="StaticBody2D" parent="." unique_id=1125054083]
-collision_layer = 4
+position = Vector2(0, 19)
+collision_layer = 0
 collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="DownPipe" unique_id=1928074221]
@@ -45,8 +46,8 @@ shape = SubResource("RectangleShape2D_gtgvn")
 debug_color = Color(0.98807293, 0.108297385, 3.85046e-07, 0.41960785)
 
 [node name="UpPipe" type="StaticBody2D" parent="." unique_id=86573813]
-position = Vector2(0, -362)
-collision_layer = 4
+position = Vector2(0, -387)
+collision_layer = 0
 collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="UpPipe" unique_id=1033430767]
