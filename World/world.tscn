@@ -182,6 +182,7 @@ position = Vector2(1601, 576)
 
 [node name="CanvasLayer" parent="." unique_id=1452007065 instance=ExtResource("5_k8do8")]
 
+[connection signal="game_over" from="." to="CanvasLayer" method="_on_world_game_over"]
 [connection signal="health_1" from="." to="CanvasLayer" method="_on_world_health_1"]
 [connection signal="health_2" from="." to="CanvasLayer" method="_on_world_health_2"]
 [connection signal="player_touched_floor" from="Player" to="." method="_on_collision_pipe_or_floor"]

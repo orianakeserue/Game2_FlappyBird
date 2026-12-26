@@ -6,6 +6,7 @@ var health: int = 3
 
 signal health_1
 signal health_2
+signal game_over
 
 func _on_pipes_player_exited_pipe() -> void:
 	score += 1
@@ -24,6 +25,7 @@ func _process(_delta: float) -> void:
 		emit_signal("health_2")
 	elif health <= 0:
 		print("Game Over.")
+		emit_signal("game_over")
 		get_tree().paused = true
 	
 	
