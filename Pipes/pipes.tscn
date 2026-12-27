@@ -4,16 +4,16 @@
 [ext_resource type="Texture2D" uid="uid://bcfkkvrg1mpyp" path="res://Pipes/pipe.svg" id="2_v0eoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0eoh"]
-size = Vector2(52, 117.25)
+size = Vector2(52, 77.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtgvn"]
-size = Vector2(61, 242.5)
+size = Vector2(70, 164.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qlg"]
-size = Vector2(52.5, 235)
+size = Vector2(68.5, 166.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uftkg"]
-size = Vector2(20, 194)
+size = Vector2(20, 284.5)
 
 [node name="Pipes" type="Node2D" unique_id=1847122762]
 scale = Vector2(2, 2)
@@ -25,13 +25,13 @@ collision_layer = 0
 collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="DownPipe" unique_id=1928074221]
-scale = Vector2(1, 2)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_v0eoh")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DownPipe" unique_id=1073694048]
-position = Vector2(-0.5, 8.25)
+position = Vector2(-0.5, 2.25)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_v0eoh")
 metadata/_edit_group_ = true
@@ -41,17 +41,17 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DownPipe/DownPipeDamageArea" unique_id=2020857670]
-position = Vector2(-0.5, 9.75)
+position = Vector2(-0.5, 4.25)
 shape = SubResource("RectangleShape2D_gtgvn")
 debug_color = Color(0.98807293, 0.108297385, 3.85046e-07, 0.41960785)
 
 [node name="UpPipe" type="StaticBody2D" parent="." unique_id=86573813]
-position = Vector2(0, -387)
+position = Vector2(0, -343)
 collision_layer = 0
 collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="UpPipe" unique_id=1033430767]
-scale = Vector2(1, 2)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_v0eoh")
 flip_v = true
 metadata/_edit_group_ = true
@@ -68,7 +68,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UpPipe/UpPipeDamageArea" unique_id=1250074866]
-position = Vector2(-0.25, -8.5)
+position = Vector2(1.25, -3.75)
 shape = SubResource("RectangleShape2D_13qlg")
 debug_color = Color(0.9882353, 0.10980392, 0, 0.41960785)
 
@@ -77,7 +77,7 @@ collision_layer = 0
 collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreArea" unique_id=124616771]
-position = Vector2(27, -181)
+position = Vector2(27, -181.25)
 shape = SubResource("RectangleShape2D_uftkg")
 debug_color = Color(1.853034e-06, 0.65116173, 0.06126035, 0.41960785)
 

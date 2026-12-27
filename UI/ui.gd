@@ -3,10 +3,16 @@ extends CanvasLayer
 var score: int = 0
 var highest_score: int = 0
 signal retry
+signal score_tier_unlocked
 
 func _ready() -> void:
 	$UI/GameOver.hide()
 	
+
+func _process(delta: float) -> void:
+	if score == 30:
+		score_tier_unlocked.emit()
+
 func _on_world_game_over() -> void:
 	$UI/GameOver.show()
 	$UI/GameOver/VBoxContainer/ScoreLabel.text = "Score : %s" % score
