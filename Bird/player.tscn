@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_72h0c"]
 
 [node name="Player" type="CharacterBody2D" unique_id=1149648451]
-scale = Vector2(2.1, 2.1)
+scale = Vector2(3, 3)
 collision_layer = 2
 collision_mask = 9
 script = ExtResource("1_qyfsa")

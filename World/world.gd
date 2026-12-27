@@ -1,16 +1,11 @@
 extends Node2D
 
 
-var score: int = 0
 var health: int = 3
 
 signal health_1
 signal health_2
 signal game_over
-
-func _on_pipes_player_exited_pipe() -> void:
-	score += 1
-	print("score = ", score)
 
 
 func _on_collision_pipe_or_floor() -> void:
@@ -19,17 +14,19 @@ func _on_collision_pipe_or_floor() -> void:
 
 
 func _process(_delta: float) -> void:
+	check_health()
+
+
+func check_health() -> void:
 	if health == 2:
-		emit_signal("health_1")
+		health_1.emit()
 	elif health == 1:
-		emit_signal("health_2")
+		health_2.emit()
 	elif health <= 0:
-		print("Game Over.")
-		emit_signal("game_over")
-		get_tree().paused = true
-	
-	
+		game_over_display()
 
 
-func _on_health_1() -> void:
-	pass # Replace with function body.
+func game_over_display() -> void:
+	print("Game Over.")
+	game_over.emit()
+	get_tree().paused = true
