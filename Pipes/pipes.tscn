@@ -4,13 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://bcfkkvrg1mpyp" path="res://Pipes/pipe.svg" id="2_v0eoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0eoh"]
-size = Vector2(123, 124.5)
+size = Vector2(52, 117.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtgvn"]
-size = Vector2(126, 251)
+size = Vector2(61, 242.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qlg"]
-size = Vector2(130, 247)
+size = Vector2(52.5, 235)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uftkg"]
 size = Vector2(20, 194)
@@ -31,18 +31,17 @@ metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DownPipe" unique_id=1073694048]
-position = Vector2(-0.5, 1.5)
+position = Vector2(-0.5, 8.25)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_v0eoh")
 metadata/_edit_group_ = true
-metadata/_edit_lock_ = true
 
 [node name="DownPipeDamageArea" type="Area2D" parent="DownPipe" unique_id=884012473]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DownPipe/DownPipeDamageArea" unique_id=2020857670]
-position = Vector2(0, 5.5)
+position = Vector2(-0.5, 9.75)
 shape = SubResource("RectangleShape2D_gtgvn")
 debug_color = Color(0.98807293, 0.108297385, 3.85046e-07, 0.41960785)
 
@@ -63,14 +62,13 @@ position = Vector2(-0.5, 1)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_v0eoh")
 metadata/_edit_group_ = true
-metadata/_edit_lock_ = true
 
 [node name="UpPipeDamageArea" type="Area2D" parent="UpPipe" unique_id=1233463163]
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UpPipe/UpPipeDamageArea" unique_id=1250074866]
-position = Vector2(1, -2.5)
+position = Vector2(-0.25, -8.5)
 shape = SubResource("RectangleShape2D_13qlg")
 debug_color = Color(0.9882353, 0.10980392, 0, 0.41960785)
 
