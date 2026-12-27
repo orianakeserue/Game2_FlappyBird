@@ -203,3 +203,4 @@ position = Vector2(2758, 963)
 [connection signal="player_exited_pipe" from="Pipes8" to="CanvasLayer" method="_on_pipes_player_exited_pipe"]
 [connection signal="player_collision_pipe" from="Pipes9" to="." method="_on_collision_pipe_or_floor"]
 [connection signal="player_exited_pipe" from="Pipes9" to="CanvasLayer" method="_on_pipes_player_exited_pipe"]
+[connection signal="retry" from="CanvasLayer" to="." method="_on_canvas_layer_retry"]

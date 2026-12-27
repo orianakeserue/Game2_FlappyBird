@@ -1,11 +1,17 @@
 extends CanvasLayer
 
 var score: int = 0
+var highest_score: int = 0
+signal retry
 
-
+func _ready() -> void:
+	$UI/GameOver.hide()
+	
 func _on_world_game_over() -> void:
-	$UI/GameOver.visible = true
+	$UI/GameOver.show()
 	$UI/GameOver/VBoxContainer/ScoreLabel.text = "Score : %s" % score
+	$UI/GameOver/VBoxContainer/HighScoreLabel.text = "Highest score: %s" % highest_score
+
 
 func _on_pipes_player_exited_pipe() -> void:
 	score += 1
@@ -13,4 +19,6 @@ func _on_pipes_player_exited_pipe() -> void:
 
 
 func _on_reset_button_pressed() -> void:
-	pass # Replace with function body.
+	score = 0
+	$UI/GameOver.hide()
+	retry.emit()

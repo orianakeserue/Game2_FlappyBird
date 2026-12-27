@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c8pwlxxb24sfx" path="res://UI/ui.gd" id="1_dhe1o"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_k8do8"]
-font_size = 32
+font_size = 128
 font_color = Color(0.36045778, 0.0005630335, 0.47774595, 1)
 outline_size = 3
 outline_color = Color(0, 0, 0, 1)
@@ -14,6 +14,19 @@ font_size = 128
 
 [sub_resource type="LabelSettings" id="LabelSettings_q0uhn"]
 font_size = 78
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f1fl4"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jqf55"]
+bg_color = Color(0.8884254, 0.88842535, 0.88842535, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1452007065]
 script = ExtResource("1_dhe1o")
@@ -65,6 +78,7 @@ texture = ExtResource("1_6dd3c")
 flip_v = true
 
 [node name="GameOver" type="ColorRect" parent="UI" unique_id=1470995020]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,9 +117,16 @@ layout_mode = 2
 text = "Your score: 0"
 label_settings = SubResource("LabelSettings_q0uhn")
 
+[node name="HighScoreLabel" type="Label" parent="UI/GameOver/VBoxContainer" unique_id=852289463]
+layout_mode = 2
+theme_override_font_sizes/font_size = 78
+text = "Highest score: 0"
+
 [node name="ResetButton" type="Button" parent="UI/GameOver/VBoxContainer" unique_id=532173998]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_f1fl4")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jqf55")
 text = "Try Again"
 
 [connection signal="pressed" from="UI/GameOver/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
