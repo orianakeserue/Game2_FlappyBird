@@ -14,8 +14,9 @@ func _on_world_game_over() -> void:
 
 
 func _on_pipes_player_exited_pipe() -> void:
-	score += 1
-	$UI/ScoreLabel.text = "Score : %s" % score
+	if $UI/GameOver.visible == false:
+		score += 1
+		$UI/ScoreLabel.text = "Score : %s" % score
 
 
 func _on_reset_button_pressed() -> void:

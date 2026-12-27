@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bkb1swd202jot"]
 
-[ext_resource type="Texture2D" uid="uid://ddnwuuheq2l2v" path="res://icon.svg" id="1_1ynq3"]
 [ext_resource type="Script" uid="uid://bgihbsagqq4gy" path="res://Pipes/pipes.gd" id="1_v0eoh"]
+[ext_resource type="Texture2D" uid="uid://bcfkkvrg1mpyp" path="res://Pipes/pipe.svg" id="2_v0eoh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v0eoh"]
 size = Vector2(123, 124.5)
@@ -26,7 +26,7 @@ collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="DownPipe" unique_id=1928074221]
 scale = Vector2(1, 2)
-texture = ExtResource("1_1ynq3")
+texture = ExtResource("2_v0eoh")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
@@ -53,7 +53,8 @@ collision_mask = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="UpPipe" unique_id=1033430767]
 scale = Vector2(1, 2)
-texture = ExtResource("1_1ynq3")
+texture = ExtResource("2_v0eoh")
+flip_v = true
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
