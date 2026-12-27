@@ -12,6 +12,9 @@ outline_color = Color(0, 0, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_bkhv4"]
 font_size = 128
 
+[sub_resource type="LabelSettings" id="LabelSettings_q0uhn"]
+font_size = 78
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=1452007065]
 script = ExtResource("1_dhe1o")
 
@@ -37,6 +40,7 @@ label_settings = SubResource("LabelSettings_k8do8")
 uppercase = true
 
 [node name="HealthContainer" type="HBoxContainer" parent="UI" unique_id=441817207]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -61,27 +65,47 @@ texture = ExtResource("1_6dd3c")
 flip_v = true
 
 [node name="GameOver" type="ColorRect" parent="UI" unique_id=1470995020]
-visible = false
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.3987929, 0.39879292, 0.3987929, 1)
 
-[node name="Label" type="Label" parent="UI/GameOver" unique_id=1583984627]
+[node name="GameOverLabel" type="Label" parent="UI/GameOver" unique_id=1583984627]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -367.0
+offset_right = 367.0
+offset_bottom = 175.0
+grow_horizontal = 2
+text = "game over"
+label_settings = SubResource("LabelSettings_bkhv4")
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/GameOver" unique_id=924620723]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -367.0
-offset_top = -87.5
-offset_right = 367.0
-offset_bottom = 87.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "game over"
-label_settings = SubResource("LabelSettings_bkhv4")
-horizontal_alignment = 1
-vertical_alignment = 1
-uppercase = true
+
+[node name="ScoreLabel" type="Label" parent="UI/GameOver/VBoxContainer" unique_id=1735004558]
+layout_mode = 2
+text = "Your score: 0"
+label_settings = SubResource("LabelSettings_q0uhn")
+
+[node name="ResetButton" type="Button" parent="UI/GameOver/VBoxContainer" unique_id=532173998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Try Again"
+
+[connection signal="pressed" from="UI/GameOver/VBoxContainer/ResetButton" to="." method="_on_reset_button_pressed"]
