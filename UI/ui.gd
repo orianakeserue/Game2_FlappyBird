@@ -1,7 +1,7 @@
 extends CanvasLayer
 
+
 var score: int = 0
-var highest_score: int = 0
 signal retry
 signal score_tier_unlocked
 
@@ -14,9 +14,10 @@ func _process(delta: float) -> void:
 		score_tier_unlocked.emit()
 
 func _on_world_game_over() -> void:
+	Globals.update_highscore(score)
 	$UI/GameOver.show()
 	$UI/GameOver/VBoxContainer/ScoreLabel.text = "Score : %s" % score
-	$UI/GameOver/VBoxContainer/HighScoreLabel.text = "Highest score: %s" % highest_score
+	$UI/GameOver/VBoxContainer/HighScoreLabel.text = "Highest score: %s" % Globals.high_score
 
 
 func _on_pipes_player_exited_pipe() -> void:
